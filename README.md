@@ -15,28 +15,25 @@ A Spring Boot REST microservice for managing bookmarks, built with a clean layer
 
 ## Architecture
 
-┌─────────────┐ ┌─────────────┐ ┌──────────────┐ ┌────────────┐
-│ Client │─────▶│ Controller │─────▶│ Service │─────▶│ Repository │
-│ (HTTP/JSON) │◀─────│ (REST API) │◀─────│ (Business │◀─────│ (Spring │
-└─────────────┘ └─────────────┘ │ Logic) │ │ Data JPA) │
-└──────────────┘ └─────┬──────┘
-│
-▼
-┌────────────┐
-│ PostgreSQL │
-└────────────┘
+```mermaid
+flowchart LR
+    Client[Client<br/>HTTP/JSON] <--> Controller[Controller<br/>REST API]
+    Controller <--> Service[Service<br/>Business Logic]
+    Service <--> Repository[Repository<br/>Spring Data JPA]
+    Repository <--> DB[(PostgreSQL)]
+```
 
 **Design rationale:** The project follows a standard three-layer architecture to separate concerns. The `BookmarkController` handles HTTP request/response mapping and input validation only; it delegates all business logic to `BookmarkService`, which is the single place that would hold rules like duplicate-checking or tag normalization if added later. `BookmarkRepository` extends Spring Data JPA's `JpaRepository`, so standard CRUD and simple queries (like `findByTag`) require no boilerplate. This separation means each layer can be tested in isolation — the service layer is tested with Mockito-mocked repositories, and the controller layer is tested with `@WebMvcTest` and a mocked service — without needing a real database for most tests, keeping the suite fast while still covering the full request path.
 
 ## API Endpoints
 
-| Method | Endpoint                       | Description                          |
-|--------|---------------------------------|---------------------------------------|
-| GET    | `/api/bookmarks`                | List all bookmarks (optional `?tag=`) |
-| GET    | `/api/bookmarks/{id}`           | Get a single bookmark by ID           |
-| POST   | `/api/bookmarks`                | Create a new bookmark                 |
-| PUT    | `/api/bookmarks/{id}`           | Update an existing bookmark           |
-| DELETE | `/api/bookmarks/{id}`           | Delete a bookmark                     |
+| Method | Endpoint               | Description                            |
+|--------|------------------------|-----------------------------------------|
+| GET    | `/api/bookmarks`       | List all bookmarks (optional `?tag=`)   |
+| GET    | `/api/bookmarks/{id}`  | Get a single bookmark by ID             |
+| POST   | `/api/bookmarks`       | Create a new bookmark                   |
+| PUT    | `/api/bookmarks/{id}`  | Update an existing bookmark             |
+| DELETE | `/api/bookmarks/{id}`  | Delete a bookmark                       |
 
 ## Running Locally
 
