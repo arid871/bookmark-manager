@@ -73,3 +73,23 @@ docker run -p 8081:8080 \
 ## CI/CD
 
 Every push to `main` triggers a GitHub Actions workflow that spins up a Postgres service container, runs the full test suite against it, and builds the application JAR — see [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
+
+## Event Streaming (Kafka)
+
+As a stretch goal beyond the core spec, the service publishes a Kafka event every time a bookmark is created, demonstrating an event-driven pattern alongside the synchronous REST API.
+
+- **Producer:** `BookmarkEventProducer` publishes a `bookmark-events` message whenever `POST /api/bookmarks` succeeds.
+- **Consumer:** `BookmarkEventConsumer` subscribes to `bookmark-events` and logs each message, simulating a downstream service reacting to bookmark creation (e.g. a notification or search-indexing service in a larger system).
+- **Infrastructure:** Kafka and Zookeeper run alongside PostgreSQL via Docker Compose, so the whole stack — API, database, and message broker — starts with a single command.
+
+### Running with Kafka
+
+```bash
+docker compose up -d
+```
+
+This starts PostgreSQL, Zookeeper, and Kafka together. Then run the app as usual (`./mvnw spring-boot:run`). Creating a bookmark via the API will publish an event that the consumer picks up and logs, visible in the application console:
+
+```
+Received Kafka event: Bookmark created: <title>
+```
