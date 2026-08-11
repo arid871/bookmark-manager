@@ -10,6 +10,7 @@ A Spring Boot REST microservice for managing bookmarks, built with a clean layer
 - **Spring Data JPA** + **PostgreSQL**
 - **JUnit 5** + **Mockito** (15 tests, 86% instruction coverage via JaCoCo)
 - **Docker** (multi-stage build)
+- **Apache Kafka** + **Zookeeper** (event-driven bookmark-creation notifications, via Docker Compose)
 - **GitHub Actions** (CI on every push)
 - Built in **IntelliJ IDEA**
 
