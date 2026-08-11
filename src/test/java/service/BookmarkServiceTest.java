@@ -22,6 +22,9 @@ class BookmarkServiceTest {
     @Mock
     private BookmarkRepository bookmarkRepository;
 
+    @Mock
+    private com.arid871.bookmark_manager.kafka.BookmarkEventProducer bookmarkEventProducer;
+
     @InjectMocks
     private BookmarkService bookmarkService;
 

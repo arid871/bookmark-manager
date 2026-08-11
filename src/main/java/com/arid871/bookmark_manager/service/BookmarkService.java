@@ -8,14 +8,18 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
+import com.arid871.bookmark_manager.kafka.BookmarkEventProducer;
+
 @Service
 public class BookmarkService {
 
     private final BookmarkRepository bookmarkRepository;
+    private final BookmarkEventProducer eventProducer;
 
     @Autowired
-    public BookmarkService(BookmarkRepository bookmarkRepository) {
+    public BookmarkService(BookmarkRepository bookmarkRepository, BookmarkEventProducer eventProducer) {
         this.bookmarkRepository = bookmarkRepository;
+        this.eventProducer = eventProducer;
     }
 
     public List<Bookmark> getAllBookmarks() {
@@ -31,7 +35,9 @@ public class BookmarkService {
     }
 
     public Bookmark createBookmark(Bookmark bookmark) {
-        return bookmarkRepository.save(bookmark);
+        Bookmark saved = bookmarkRepository.save(bookmark);
+        eventProducer.publishBookmarkCreated(saved.getTitle());
+        return saved;
     }
 
     public Optional<Bookmark> updateBookmark(Long id, Bookmark updatedBookmark) {
