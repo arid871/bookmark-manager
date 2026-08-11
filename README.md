@@ -2,7 +2,7 @@
 
 ![CI](https://github.com/arid871/bookmark-manager/actions/workflows/ci.yml/badge.svg)
 
-A Spring Boot REST microservice for managing bookmarks, built with a clean layered architecture (controller → service → repository), backed by PostgreSQL via Spring Data JPA, fully tested, containerized, and continuously integrated via GitHub Actions.
+A Spring Boot REST microservice for managing bookmarks, built with a clean layered architecture (controller → service → repository), backed by PostgreSQL via Spring Data JPA, fully tested, containerized, continuously integrated via GitHub Actions, and extended with Kafka-based event publishing on bookmark creation.
 
 ## Tech Stack
 
@@ -40,15 +40,15 @@ flowchart LR
 
 **Prerequisites:** Docker, Java 17
 
-1. Start PostgreSQL:
-```bash
-   docker run --name bookmark-postgres -e POSTGRES_USER=bookmark -e POSTGRES_PASSWORD=bookmark -e POSTGRES_DB=bookmarkdb -p 5433:5432 -d postgres:16
-```
+1. Start PostgreSQL, Kafka, and Zookeeper:
+````bash
+   docker compose up -d
+````
 
 2. Run the app:
-```bash
+````bash
    ./mvnw spring-boot:run
-```
+````
 
 3. The API is available at `http://localhost:8080/api/bookmarks`
 
